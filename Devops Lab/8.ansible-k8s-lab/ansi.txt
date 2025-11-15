@@ -1,0 +1,57 @@
+sudo apt update
+sudo apt install -y python3-venv python3-pip
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+chmod +x kubectl
+sudo mv kubectl /usr/local/bin/
+kubectl version --client --short
+
+sudo apt update -y
+sudo apt upgrade -y
+
+sudo apt install -y docker.io
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+newgrp docker
+docker --version
+
+sudo apt-get install -y ca-certificates curl
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+kubectl version --client --short
+
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube_latest_amd64.deb
+sudo dpkg -i minikube_latest_amd64.deb
+minikube version
+
+minikube start --driver=docker
+minikube status
+kubectl get nodes
+
+sudo apt update
+sudo apt install -y ansible
+ansible --version
+or
+pip install ansible
+ansible --version
+
+
+ansible-galaxy collection install community.kubernetes
+
+ansible-galaxy collection list | grep kubernetes
+
+kubectl config view
+kubectl get nodes
+
+test-k8s.yaml
+ansible-playbook test-k8s.yaml
+
+get-k8s-info.yaml
+ansible-playbook get-k8s-info.yaml
+
+kubectl delete namespace ansible-lab
+minikube stop
+minikube delete

@@ -1,0 +1,43 @@
+---
+- hosts: local
+  become: true
+  tasks:
+    - name: Install kubectl (once)
+      ansible.builtin.shell: |
+        set -e
+        if ! command -v kubectl >/dev/null 2>&1; then
+          curl -LO "https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl"
+          install -m 0755 kubectl /usr/local/bin/kubectl
+        fi
+      args:
+        creates: /usr/local/bin/kubectl
+
+    - name: Install kind (once)
+      ansible.builtin.shell: |
+        set -e
+        if ! command -v kind >/dev/null 2>&1; then
+          curl -Lo kind https://kind.sigs.k8s.io/dl/stable/kind-linux-amd64
+          install -m 0755 kind /usr/local/bin/kind
+        fi
+      args:
+        creates: /usr/local/bin/kind
+
+    - name: Create kind cluster if missing
+      ansible.builtin.shell: |
+        set -e
+        kind get clusters | grep -q '^simple$' || kind create cluster --name simple
+      args:
+        creates: /root/.kube/config
+
+    - name: Apply NGINX Deployment & Service
+      kubernetes.core.k8s:
+        state: present
+        definition: "{{ lookup('file', playbook_dir + '/k8s-nginx.yaml') | from_yaml_all | list }}"
+
+    - name: Show services
+      ansible.builtin.shell: kubectl get svc
+      register: svc
+      changed_when: false
+
+    - debug:
+        var: svc.stdout_lines

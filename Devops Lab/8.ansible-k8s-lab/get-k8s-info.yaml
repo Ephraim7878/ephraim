@@ -1,0 +1,14 @@
+---
+- name: Gather Kubernetes Information
+  hosts: localhost
+  connection: local
+  gather_facts: no
+  vars:
+    ansible_python_interpreter: "/mnt/e/Devops Lab/ansible-k8s-lab/venv/bin/python"
+  tasks:
+    - name: Get all namespaces
+      community.kubernetes.k8s_info:
+        kind: Namespace
+      register: ns_info
+    - debug:
+        var: ns_info.resources

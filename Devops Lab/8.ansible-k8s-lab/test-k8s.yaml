@@ -1,0 +1,13 @@
+---
+- name: Test Kubernetes Connection
+  hosts: localhost
+  connection: local
+  gather_facts: no
+  tasks:
+    - name: List all pods in default namespace
+      community.kubernetes.k8s_info:
+        kind: Pod
+      register: pod_list
+
+    - debug:
+        var: pod_list.resources

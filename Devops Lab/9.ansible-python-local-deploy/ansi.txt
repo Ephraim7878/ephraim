@@ -1,0 +1,31 @@
+sudo apt update -y && sudo apt upgrade -y
+sudo apt install -y python3 python3-venv python3-pip
+python3 --version
+pip3 --version
+
+sudo apt install -y ansible
+ansible --version
+
+
+
+ansible -i inventory.ini all -m ping
+
+
+ansible-playbook playbook.yml -K
+
+
+# check systemd status
+sudo systemctl status ansible-flask.service
+
+# test the app
+curl http://127.0.0.1:8000
+# Expected JSON:
+# {"status":"ok","msg":"Hello from Ansible-deployed Flask!"}
+
+
+clean
+sudo systemctl stop ansible-flask.service
+sudo systemctl disable ansible-flask.service
+sudo rm /etc/systemd/system/ansible-flask.service
+sudo systemctl daemon-reload
+sudo systemctl reset-failed

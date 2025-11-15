@@ -1,0 +1,67 @@
+docker build -t prabhat1184/flaskimage:1.0 .
+docker run -p 5000:5000 prabhat1184/flaskimage:1.0
+goto localhost5000
+
+docker login
+docker push prabhat1184/flaskimage:1.0
+
+
+choco install docker-desktop
+choco install kubernetes-cli
+choco install minikube
+docker --version
+kubectl version --client --short
+minikube version
+
+
+minikube start --driver=docker
+minikube status
+kubectl get nodes
+
+docker pull dockersamples/flaskapp
+
+pydep.yml
+
+kubectl apply -f python-deployment.yaml
+kubectl get deployments
+kubectl get pods
+kubectl describe deployment python-web-deployment
+
+kubectl scale deployment python-web-deployment --replicas=3
+kubectl get pods
+
+pyser.yml
+
+kubectl apply -f python-service.yaml
+kubectl get svc
+
+
+minikube service python-web-service --url
+
+kubectl delete -f python-service.yaml
+kubectl delete -f python-deployment.yaml
+kubectl delete all --all -n default
+minikube stop
+minikube delete
+
+
+# 1. Start cluster
+minikube start --driver=docker
+
+# 2. Verify node
+kubectl get nodes
+
+# 3. Deploy app
+kubectl apply -f python-deployment.yaml
+
+# 4. Expose service
+kubectl apply -f python-service.yaml
+
+# 5. Access URL
+minikube service python-web-service --url
+
+# 6. Cleanup
+kubectl delete -f python-service.yaml
+kubectl delete -f python-deployment.yaml
+minikube stop
+minikube delete
